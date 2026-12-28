@@ -12,7 +12,7 @@ release deliberately — a release with no notes is the thing this file exists t
 ## [0.11.3] - 2026-12-28
 
 - the pinned ols + odinfmt move from `dev-2026-06` to `dev-2026-12`. Existing projects pick this up with
-  `just bump-ols` or `odin-skel sync`
+  `just bump-ols` or `odin-skel sync --pin=template`
 - CI and release builds use the latest tagged Odin release instead of `nightly`
 - new executable projects come with a `main_test.odin`. Since Odin `dev-2026-12`, `odin test` fails on a
   package without tests, so `just test` failed in a freshly scaffolded project

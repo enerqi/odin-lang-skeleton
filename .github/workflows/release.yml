@@ -18,7 +18,7 @@ permissions:
   contents: write # required to create the release and attach binaries
 
 env:
-  ODIN_RELEASE: nightly # see .github/workflows/ci.yml for why this is not `latest`
+  ODIN_RELEASE: latest # see .github/workflows/ci.yml for why this is not `nightly`
 
 jobs:
   build:

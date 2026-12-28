@@ -804,7 +804,5 @@ Not decided; deliberately deferred.
   Decision 4. It needs exported entry points, a `context` established at every boundary, a hand-written
   header and per-platform artifact names — a third kind, not a flag on this one
 
-* pinning the Odin toolchain. CI uses `release: nightly` because the skeleton needs the `core:os`
-  process API that arrived when os2 was merged in, which may be newer than the latest tagged Odin
-  release. Nightly means CI can break from upstream changes with no commit here; worth revisiting once
-  a release is known to carry that rewrite
+* pinning the Odin toolchain. CI uses `release: latest`, the newest tagged Odin release, so a new monthly
+  release can still break it with no commit here, but an unreleased upstream change cannot

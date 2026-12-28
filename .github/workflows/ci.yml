@@ -10,10 +10,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # The skeleton uses the core:os process API that arrived when os2 was merged into core:os, so it
-  # needs a recent compiler. `nightly` is what this has been verified against; switch to `latest`
-  # once a tagged Odin release is known to carry that rewrite.
-  ODIN_RELEASE: nightly
+  # The latest tagged Odin release. Not `nightly`, so that an unreleased upstream change cannot break
+  # CI with no commit here. The skeleton needs dev-2026-03 or later, for the core:os process API that
+  # arrived when os2 was merged into core:os.
+  ODIN_RELEASE: latest
 
 jobs:
   # The drift guards are the point of this job: templates.odin and the .sublime-snippet files are

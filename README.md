@@ -504,7 +504,7 @@ tree, and failing a CI diff on files they never touched.
 `.just/toolchain.just` therefore pins the ols release and formats with that copy:
 
 ```
-ols_tag    := "dev-2026-06"
+ols_tag    := "dev-2026-12"
 ols_plat   := ...    # the release asset for this OS/arch
 ols_sha256 := ...    # that asset's published digest, per platform
 ```
@@ -513,7 +513,7 @@ ols_sha256 := ...    # that asset's published digest, per platform
 installs all three things the archive holds:
 
 ```
-~/.odin-tools/ols/dev-2026-06/
+~/.odin-tools/ols/dev-2026-12/
     ols(.exe)         the language server
     odinfmt(.exe)     the formatter `just format` runs
     builtin/          the package ols resolves beside its own executable, and errors without
@@ -567,7 +567,7 @@ hard failure rather than an install: a re-cut tag has to be adopted deliberately
 ```json
 "settings": {
     "LSP": {
-        "odin": { "command": ["$home/.odin-tools/ols/dev-2026-06/ols.exe"] }
+        "odin": { "command": ["$home/.odin-tools/ols/dev-2026-12/ols.exe"] }
     }
 }
 ```

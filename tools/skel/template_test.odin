@@ -176,12 +176,13 @@ test_strip_on_the_real_gitattributes :: proc(t: ^testing.T) {
 	// `.sublime/**` is vendored, not generated, so unlike the rules above it must survive: a
 	// scaffolded project gets the same editor files and the same reason to keep them out of its
 	// language statistics.
-	for kept in ([]string {
-			"* text=auto eol=lf",
-			"*.ps1 text eol=crlf",
-			"*.dylib binary",
-			".sublime/** linguist-vendored=true",
-		}) {
+	kept_rules := []string {
+		"* text=auto eol=lf",
+		"*.ps1 text eol=crlf",
+		"*.dylib binary",
+		".sublime/** linguist-vendored=true",
+	}
+	for kept in kept_rules {
 		testing.expectf(t, strings.contains(got, kept), "template rule %q was stripped", kept)
 	}
 	testing.expect(t, !strings.contains(got, "# >>>"), "a marker line leaked")
@@ -493,17 +494,18 @@ test_sublime_build_serves_both_kinds :: proc(t: ^testing.T) {
 
 	// Matched on the variant names: the `shell_cmd` values carry JSON-escaped quotes, and `run` is a
 	// prefix of `run_release`.
-	for wanted in ([]string {
-			"project - just run (debug)",
-			"project - just run_release\"",
-			"project - just sanitize",
-			"project - just diagnose",
-			"project - just check",
-			"project - just doc",
-			"project - just examples-check",
-			"project - just test\"",
-			"project - just test_sanitize",
-		}) {
+	variants := []string {
+		"project - just run (debug)",
+		"project - just run_release\"",
+		"project - just sanitize",
+		"project - just diagnose",
+		"project - just check",
+		"project - just doc",
+		"project - just examples-check",
+		"project - just test\"",
+		"project - just test_sanitize",
+	}
+	for wanted in variants {
 		testing.expectf(t, strings.contains(source, wanted), "%q is missing from the build system", wanted)
 	}
 	// Kind markers here would be silently inert, because `marker_text` does not recognise the `//`
@@ -535,14 +537,15 @@ test_strip_real_justfile_for_lib :: proc(t: ^testing.T) {
 
 	// Matched as recipe or assignment headers, not as bare words: `test_main_name` contains
 	// `main_name`, and the shared `mktarget_dirs` comment mentions the build recipes by name.
-	for gone in ([]string {
-			"\nrun_debug *args:",
-			"\nrerun_debug *args:",
-			"\ndiagnose *args:",
-			"\nmain_name :=",
-			"\nbuild_skel *args:",
-			"\n_embed mode:",
-		}) {
+	exe_recipes := []string {
+		"\nrun_debug *args:",
+		"\nrerun_debug *args:",
+		"\ndiagnose *args:",
+		"\nmain_name :=",
+		"\nbuild_skel *args:",
+		"\n_embed mode:",
+	}
+	for gone in exe_recipes {
 		testing.expectf(t, !strings.contains(got, gone), "%q survived into a library justfile", gone)
 	}
 	for kept in ([]string{"\ncheck *args:", "\nexample name", "\ndoc *args:", "\ntest *args:", "mktarget_dirs"}) {
@@ -816,17 +819,18 @@ test_strip_on_the_real_readme :: proc(t: ^testing.T) {
 	// scaffolded project cannot run, so any mention of them is a leak wherever it appears. Not a
 	// blanket ban on the string "odin-skel": `add` and `sync` are how a project reaches the optional
 	// features and the file resync, so the scaffolded README has to be able to name them.
-	for gone in ([]string {
-			"Installing odin-skel",
-			"Cutting a release",
-			"just new",
-			"just embed",
-			"just snippets",
-			"odin-skel new",
-			"odin-skel help",
-			"odin-skel doctor",
-			"skeleton-only",
-		}) {
+	skeleton_only := []string {
+		"Installing odin-skel",
+		"Cutting a release",
+		"just new",
+		"just embed",
+		"just snippets",
+		"odin-skel new",
+		"odin-skel help",
+		"odin-skel doctor",
+		"skeleton-only",
+	}
+	for gone in skeleton_only {
 		testing.expectf(t, !strings.contains(exe, gone), "skeleton-only README content %q leaked (exe)", gone)
 		testing.expectf(t, !strings.contains(lib, gone), "skeleton-only README content %q leaked (lib)", gone)
 	}

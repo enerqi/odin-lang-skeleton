@@ -196,12 +196,12 @@ exe_ext := if os() == "windows" { ".exe" } else { "" }
 
 # The pinned ols release; odinfmt ships inside it. Note odinfmt has no `--version` flag.
 # `just bump-ols` rewrites this and the digests below. README, "Pinned tooling".
-ols_tag := "dev-2026-06"
+ols_tag := "dev-2026-12"
 
 # A hash and not just a tag, so a re-cut tag is caught rather than installed. One archive per platform,
 # digests published per asset; `just bump-ols` writes both lines.
 ols_plat := if os() == "windows" { "x86_64-pc-windows-msvc" } else if os() == "macos" { if arch() == "aarch64" { "arm64-darwin" } else { "x86_64-darwin" } } else { if arch() == "aarch64" { "arm64-unknown-linux-gnu" } else { "x86_64-unknown-linux-gnu" } }
-ols_sha256 := if ols_plat == "x86_64-pc-windows-msvc" { "08785a8ae2ef5073b9d2e27abae83a7a8000cc6503711d0a92a61e2900bddf9e" } else if ols_plat == "arm64-darwin" { "931bca3776491e7809fc5054fad1c95459c25e62af5492294b84c5950c1a5e36" } else if ols_plat == "x86_64-darwin" { "2e2d3c168ae8dc56d76574a95ebd998f7764b21d5da4dc1f4a66b1e880acbc9b" } else if ols_plat == "arm64-unknown-linux-gnu" { "423c28323223d229dea3b69bc49679dbadd6e4559dc5d6b50eb10ac708f9c9eb" } else { "d0b232947a258032979321626a54c3dba54e44ebd23be255a34eb254dfc679a3" }
+ols_sha256 := if ols_plat == "x86_64-pc-windows-msvc" { "2a675dffce68ed9c644046b5d7f3c18fd5cf379ae8e695e51ea02fd56dc08909" } else if ols_plat == "arm64-darwin" { "f975e785841efdddc99a4c536c3553ee11eac02a387a17b73c18af1f38ebee3e" } else if ols_plat == "x86_64-darwin" { "28be76060a2c60551b8badec36c364cbcf3ac78276f15a5f181014a7c99ce7d2" } else if ols_plat == "arm64-unknown-linux-gnu" { "ecc47d7793b41324bfc1307b33cde41def3ea6211f2f3b543853d4a12d066344" } else { "b78bc6665acc022128bf720d72743f82b74b42d78d662acb7957855ec3571ace" }
 
 # Where versioned tool installs live; `\$ODIN_TOOLS` overrides the root. See README, "Pinned tooling".
 # `USERPROFILE` before `HOME` on Windows (note Git-bash parent sets `HOME=/c/Users/you`, an MSYS path)

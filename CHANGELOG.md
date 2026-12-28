@@ -14,6 +14,11 @@ release deliberately — a release with no notes is the thing this file exists t
 - the pinned ols + odinfmt move from `dev-2026-06` to `dev-2026-12`. Existing projects pick this up with
   `just bump-ols` or `odin-skel sync`
 - CI and release builds use the latest tagged Odin release instead of `nightly`
+- new executable projects come with a `main_test.odin`. Since Odin `dev-2026-12`, `odin test` fails on a
+  package without tests, so `just test` failed in a freshly scaffolded project
+- `odin-skel <command> --help` prints the help. `odin-skel new --help` used to scaffold a project into a
+  directory called `--help`
+- `new`, `add` and `sync` reject flags they do not know instead of treating them as a path or a name
 
 ## [0.11.2] - 2026-08-21
 

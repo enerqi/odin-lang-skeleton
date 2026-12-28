@@ -191,6 +191,7 @@ The tool's source lives under `tools/`. The repository root remains a working Od
 ```
 .                      <- the exe template; also a project you can clone and run as-is
 ├── main.odin
+├── main_test.odin
 ├── justfile
 ├── odinfmt.json
 ├── .sublime/
@@ -493,6 +494,7 @@ the root, so it lives in its own directory named for its placeholder package:
 ```
 <skeleton>/
 ├── main.odin              <- exe template; still the root package
+├── main_test.odin         <- its test
 ├── mylib/                 <- lib template: package mylib, with its tests
 │   ├── mylib.odin
 │   ├── mylib_test.odin

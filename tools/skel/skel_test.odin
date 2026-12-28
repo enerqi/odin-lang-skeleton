@@ -1,5 +1,6 @@
 package skel
 
+import "core:os"
 import "core:slice"
 import "core:testing"
 
@@ -104,4 +105,19 @@ test_owned_commands_cover_add :: proc(t: ^testing.T) {
 @(test)
 test_owned_commands_cover_sync :: proc(t: ^testing.T) {
 	testing.expect(t, slice.contains(OWNED_COMMANDS, "sync"), "`sync` missing from OWNED_COMMANDS")
+}
+
+// `new --help` once scaffolded a project into a directory called `--help`. No command may treat a flag
+// it does not know as a path or a name.
+@(test)
+test_flags_are_never_taken_as_paths :: proc(t: ^testing.T) {
+	for command in ([]string{"new", "add", "sync", "doctor", "version"}) {
+		testing.expectf(t, run({command, "--help"}) == 0, "`%s --help` should print the help", command)
+		testing.expectf(t, run({command, "-h"}) == 0, "`%s -h` should print the help", command)
+	}
+	for command in ([]string{"new", "add", "sync"}) {
+		testing.expectf(t, run({command, "--no-such-flag"}) == 2, "`%s` accepted an unknown flag", command)
+	}
+	testing.expect(t, !os.exists("--help"), "a flag was used as a directory name")
+	testing.expect(t, !os.exists("--no-such-flag"), "a flag was used as a directory name")
 }

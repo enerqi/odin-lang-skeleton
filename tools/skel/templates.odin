@@ -25,6 +25,7 @@ TEMPLATES :: []Template{
 	{path = "bench/runner.odin", data = #load("../../bench/runner.odin", string), feature = "bench"},
 	{path = "justfile", data = #load("../../justfile", string)},
 	{path = "main.odin", data = #load("../../main.odin", string), kind = .Exe},
+	{path = "main_test.odin", data = #load("../../main_test.odin", string), kind = .Exe},
 	{path = "mylib/examples/basic.odin", data = #load("../../mylib/examples/basic.odin", string), kind = .Lib},
 	{path = "mylib/mylib.odin", data = #load("../../mylib/mylib.odin", string), kind = .Lib},
 	{path = "mylib/mylib_test.odin", data = #load("../../mylib/mylib_test.odin", string), kind = .Lib},

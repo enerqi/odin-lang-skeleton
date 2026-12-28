@@ -112,14 +112,41 @@ Homepage: ` +
 `
 
 main :: proc() {
-	os.exit(run())
+	os.exit(run(os.args[1:]))
 }
 
-run :: proc() -> int {
-	args := os.args[1:]
+// `odin-skel new --help` has to mean help: without this the flag was taken as the destination, and
+// scaffolded a project into a directory called `--help`.
+@(require_results)
+wants_help :: proc(args: []string) -> bool {
+	for arg in args {
+		if arg == "-h" || arg == "--help" {
+			return true
+		}
+	}
+	return false
+}
+
+// Whether `arg`, already known not to be one of the command's own flags, is a mistyped flag rather than
+// a path or a name. Reports it if so. A path that really does start with `-` can be written `./-name`.
+@(require_results)
+reject_unknown_flag :: proc(command: string, arg: string) -> bool {
+	if !strings.has_prefix(arg, "-") {
+		return false
+	}
+	fmt.eprintfln("odin-skel: `%s` has no flag %q", command, arg)
+	fmt.eprintln("  run `odin-skel help` for the flags each command takes")
+	return true
+}
+
+run :: proc(args: []string) -> int {
 	if len(args) == 0 {
 		fmt.print(USAGE)
 		return 2
+	}
+	if wants_help(args) {
+		fmt.print(USAGE)
+		return 0
 	}
 
 	switch args[0] {
@@ -133,6 +160,11 @@ run :: proc() -> int {
 	case "add":
 		// No flags, so no parser: `add <feature> [dir]`, and the directory defaults to the one the
 		// user is standing in, which is where somebody adding a feature to their own project already is.
+		for arg in args[1:] {
+			if reject_unknown_flag("add", arg) {
+				return 2
+			}
+		}
 		if len(args) < 2 {
 			fmt.eprintln("odin-skel: `add` needs a feature name")
 			fmt.eprintln("usage: odin-skel add <feature> [dir]")
@@ -191,6 +223,9 @@ run :: proc() -> int {
 				i += 1
 				name, value = arg, args[i]
 			case:
+				if reject_unknown_flag("sync", arg) {
+					return 2
+				}
 				if dest != "" {
 					fmt.eprintfln("odin-skel: `sync` takes one directory, got %q as well as %q", arg, dest)
 					fmt.eprintln("  to name individual files, use --only=<paths>")
@@ -239,7 +274,7 @@ run :: proc() -> int {
 		return sync(dest if dest != "" else ".", only[:], pin, check, dry_run, force)
 	case "doctor":
 		return doctor()
-	case "help", "-h", "--help":
+	case "help":
 		fmt.print(USAGE)
 		return 0
 	case "new":
@@ -292,6 +327,9 @@ run :: proc() -> int {
 				i += 1
 				name, value = arg, args[i]
 			case:
+				if reject_unknown_flag("new", arg) {
+					return 2
+				}
 				append(&positional, arg)
 				continue
 			}

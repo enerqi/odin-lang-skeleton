@@ -114,6 +114,7 @@ jobs:
           cd "$RUNNER_TEMP/generated"
           just lint
           just run
+          just test
           test -f .sublime/ciproj.sublime-project
           test ! -e tools
           test ! -e .github
@@ -202,6 +203,7 @@ jobs:
           test -f examples/basic.odin
           test ! -e mylib
           test ! -e main.odin
+          test ! -e main_test.odin
           grep -q "^package odin_cilib$" odin_cilib.odin
           # examples/ is `package main` and is not directly under mylib/, so the package rewrite
           # must have left it alone.

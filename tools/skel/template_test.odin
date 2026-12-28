@@ -701,7 +701,7 @@ test_templates_exclude_tooling :: proc(t: ^testing.T) {
 
 @(test)
 test_templates_include_essentials :: proc(t: ^testing.T) {
-	for want in ([]string{"justfile", "main.odin", "odinfmt.json", ".gitattributes", ".editorconfig"}) {
+	for want in ([]string{"justfile", "main.odin", "main_test.odin", "odinfmt.json", ".gitattributes", ".editorconfig"}) {
 		found := false
 		for tmpl in TEMPLATES {
 			if tmpl.path == want {

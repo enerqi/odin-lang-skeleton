@@ -587,10 +587,10 @@ _embed mode:
 	# Files belonging to only one project kind. Everything else is `.Both`, which is the enum's zero
 	# value and so is left off the generated entry entirely.
 	#   mylib/     the lib template: relocated to the destination root, package clause rewritten
-	#   main.odin  the exe template's entry point; a library has no main
+	#   main.odin  the exe template's entry point, and main_test.odin its test; a library has no main
 	# Keep these in step with tools/skel/template.odin's LIB_TEMPLATE_DIR.
 	LIB_TEMPLATE_DIR = "mylib"
-	EXE_ONLY_FILES = ("main.odin",)
+	EXE_ONLY_FILES = ("main.odin", "main_test.odin")
 
 	# Optional features: directories `new` never writes and `odin-skel add <name>` writes on request.
 	# Both kinds can take them, so a feature file stays `.Both` and is filtered on `feature` instead.
